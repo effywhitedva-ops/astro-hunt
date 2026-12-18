@@ -7,6 +7,9 @@
 Author: **Effy Viridis** (Independent Researcher, El Salvador, ORCID: [0009-0004-5620-5352](https://orcid.org/0009-0004-5620-5352))  
 License: [MIT](LICENSE)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25393015.svg)](https://doi.org/10.5281/zenodo.25393015)  
+Zenodo DOI (v1.0.1): [10.5281/zenodo.25393015](https://doi.org/10.5281/zenodo.25393015) · Concept DOI (all versions): [10.5281/zenodo.25393014](https://doi.org/10.5281/zenodo.25393014) · [Paper on Zenodo (8 pages)](https://zenodo.org/records/25393015)
+
 ---
 
 ## What this tool does (in plain language)

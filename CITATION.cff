@@ -5,6 +5,8 @@ type: software
 version: "1.0.1"
 date-released: "2026-12-17"
 repository-code: "https://github.com/effywhitedva-ops/astro-hunt"
+doi: "10.5281/zenodo.25393015"
+url: "https://doi.org/10.5281/zenodo.25393015"
 license: MIT
 authors:
   - family-names: Viridis

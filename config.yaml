@@ -1,0 +1,229 @@
+# ==============================================================================
+# Configuración centralizada de Astro-Hunt v3.6
+# Fuente única de verdad para umbrales físicos, cosido multisectorial TESS SPOC,
+# rejilla BLS escalada, pista de periodo largo, enmascarado iterativo, compuerta
+# TPF de centroide generalizada auditable sector por sector (con integración PSF
+# 2D sobre la apertura SPOC real HDU 2 y banda Gaia RP), rescate 1D fuerte ante
+# inconsistencia de profundidad entre sectores, regla propia fail-closed de
+# binarias eclipsantes sobre el blanco, cierre de la grieta PROBABLE + eb_2p,
+# detección de salidas degeneradas en todas las semillas y política de semillas
+# coherente con preregistro.
+#
+# REGLA GENERAL v3.6:
+#   - Umbrales publicados de TRICERATOPS (Giacalone et al. 2021, AJ, 161, 24)
+#     completamente INTACTOS:
+#       * VALIDADO: FPP < 0.015, NFPP < 1e-3 y Rp < 8.0 R_Earth
+#       * PLANETA_PROBABLE: FPP < 0.50 y NFPP < 1e-3
+#       * FALSO_POSITIVO_NFP: NFPP > 0.10
+#   - min_snr se mantiene en 8.5 y los umbrales de centroide TPF permanecen
+#     congelados en 18.0" y 5.0 sigma en el sector ancla.
+#   - Toda regla añadida y todo parámetro se fija EXCLUSIVAMENTE en calibración
+#     (seed=42 n=20 + calibración ampliada seed=142 n=40 = 60 blancos, 0 solapamiento
+#     con ciegos v2–v3.5) e inyecciones históricas, y se congela en
+#     validation_targets_v3.6.yaml antes de seleccionar o ejecutar el 8.º conjunto
+#     ciego independiente.
+#   - Toda regla no publicada (`PROPRIETARY_ON_TARGET_EB_V36`,
+#     `PROPRIETARY_DEGEN_EB_RESCUE_V36`, `PROPRIETARY_SECTOR_DEPTH_EB_RESCUE_V36`,
+#     `PROPRIETARY_PROBABLE_EB2P_GUARD_V36`, `PROPRIETARY_PROBABLE_SEC_GUARD_V36`)
+#     se declara explícitamente como regla propia de Astro-Hunt y NO como criterio
+#     publicado de Giacalone et al. (2021).
+# ==============================================================================
+
+project:
+  name: "astro_hunt"
+  version: "3.6.0"
+  random_seed: 42                       # Semilla base determinista (sin cambio desde v3.0)
+
+tess_survey:
+  sectors: [98, 97, 96, 95, 94, 93, 92, 91, 90]  # Sectores SPOC de barrido (sin cambio)
+  targets_per_sector: 700               # Tope de descarga en modo barrido (sin cambio)
+  max_dwarfs_to_run: 600                # Tope de enanas en modo barrido (sin cambio)
+  min_cadences: 2500                    # Cadencias mínimas por blanco (sin cambio)
+  detrend_window_days: 0.75             # Ventana del filtro de mediana por sector (sin cambio; preserva tránsitos < 6 h)
+  multisector_stitching_enabled: true   # Cosido multisectorial SPOC 2-min activo (sin cambio desde v3.3)
+  max_sectors_to_stitch: 12             # Usa hasta 12 sectores SPOC 2-min por blanco (sin cambio desde v3.3)
+
+stellar_cuts:
+  # Cortes estelares de modo barrido enanas M (sin cambio respecto a v3.3)
+  r_star_min_rsun: 0.10
+  r_star_max_rsun: 0.75
+  teff_min_k: 2500.0
+  teff_max_k: 4800.0
+  tmag_max: 12.2
+  raw_mad_max_ppm: 4500.0
+
+bls:
+  min_period_days: 0.20                 # Periodo mínimo buscado [d] (sin cambio)
+  max_period_days: 20.00                # Periodo máximo buscado [d] (sin cambio)
+  max_detectable_period_1sector_days: 20.00  # Límite 1 sector (sin cambio)
+  coarse_grid_points: 4000              # Rejilla uniforme en 1 sector <= 60 d (sin cambio)
+  fine_grid_points: 600                 # Refinamiento fino en 1 sector (sin cambio)
+  # --- Rejilla BLS cosida y selección de picos (conservadas intactas desde v3.4) ---
+  multisector_incoherent_grid_points: 5000   # Malla común por sector para suma incoherente en cuadratura SNR^2
+  multisector_long_period_min_days: 2.0      # Malla cosida coherente para P >= 2 d con paso escalado a baseline y duración
+  multisector_long_period_max_grid: 18000    # Tope de frecuencias coherentes en P >= 2 d
+  multisector_fine_points_per_cand: 2500     # Puntos de barrido fino coherente alrededor de cada pico candidato
+  primary_min_transits: 3               # Pista principal exige >= 3 tránsitos; picos con 1-2 tránsitos van a pista larga aparte
+  iterative_max_peaks: 3                # Enmascarado iterativo hasta 3 picos para sistemas multiplaneta
+  durations_days: [0.025, 0.040, 0.060, 0.085, 0.115, 0.150]  # Duraciones de tránsito [d] (sin cambio)
+  harmonic_factors: [0.3333333333, 0.5, 1.0, 2.0, 3.0]        # Factores armónicos evaluados por ΔBIC (sin cambio)
+  harmonic_min_delta_bic: 10.0          # ΔBIC mínimo para declarar periodo sin ambigüedad (sin cambio)
+  harmonic_tie_delta_bic: 1.0           # Empate armónico por ΔBIC (sin cambio)
+  harmonic_parity_delta_bic: 2.0        # ΔBIC mínimo de paridad par/impar (sin cambio)
+  harmonic_parity_min_rel_diff: 0.20    # Diferencia relativa mínima de paridad (sin cambio; protege planetas con TTV como TOI-1130.01)
+  stage1_sde_trigger: 6.0               # Disparador SDE etapa 1 (sin cambio)
+
+vetoes:
+  # --- Vetos duros inequívocos (deciden FALSO_POSITIVO en 1D) ---
+  min_snr: 8.5                          # Mantenido intacto en 8.5
+  max_secondary_snr: 5.0                # Umbral principal de eclipse secundario en fase 0.5 (sin cambio)
+  secondary_dual_confirm_snr: 3.5       # Exige confirmación >= 3.5 sigma en la otra curva (evita artefactos de destendenciado)
+  secondary_raw_override_snr: 7.0       # Si el secundario en curva cruda local supera 7.0 sigma, rechaza directamente
+  max_secondary_depth_ratio: 0.15       # Cociente mínimo profundidad secundaria/primaria (sin cambio)
+  max_rp_rjup: 2.0                      # Radio planetario máximo inequívoco [R_Jup] (sin cambio)
+
+  # --- Banderas informativas y diagnósticos (sin cambio) ---
+  sector_depth_inconsistency_sigma: 5.0 # Discrepancia mínima entre sectores [sigma]
+  sector_depth_inconsistency_ratio: 1.60 # Cociente mínimo max/min de profundidad entre sectores
+  eb_2p_vs_p_delta_bic_threshold: 25.0  # Umbral ΔBIC EB 2P vs P
+  min_sde: 7.0                          # SDE informativo mínimo
+  min_transits: 2                       # Mínimo absoluto de tránsitos para bandera informativa
+  long_period_days: 7.0                 # Periodo largo de referencia
+  long_period_min_transits: 3           # Tránsitos mínimos en periodo largo
+  max_odd_even_sigma: 3.5               # Bandera par/impar estadística pura
+  max_oot_flat_ratio: 0.45              # Bandera planitud fuera de tránsito
+  max_box_sin_ratio: 0.98               # Bandera morfología caja vs sinusoide
+  hard_box_sin_ratio: 0.996             # Techo morfológico combinado
+  max_duty_cycle: 0.14                  # Ciclo de trabajo máximo
+  min_wing_to_core_ratio: 0.45          # Razón ala/núcleo mínima
+  max_dur_vs_kepler: 1.80               # Razón duración/Kepler máxima
+  alias_parity_ratio_max: 0.30          # Paridad vacía para alias 0.5x
+  alias_halfphase_ratio_min: 0.75       # Profundidad en fase 0.5 para alias 2x
+
+# Compuertas previas a TRICERATOPS (v3.6: TPF auditable sector por sector + dilución PSF en apertura SPOC + rescate 1D en profundidad)
+pre_triceratops_gates:
+  sector_depth_inconsistency_to_review: true   # Inconsistencia de profundidad entre sectores -> NECESITA_REVISION salvo rescate 1D fuerte preregistrado
+  # Tarea 2 v3.6: rescate 1D fuerte ante inconsistencia de profundidad (independiente de TRICERATOPS; 0/30 CP y 2/30 FP en calibración ampliada)
+  sector_depth_eb_rescue_enabled: true
+  sector_depth_eb_rescue_rule_origin: "PROPRIETARY_SECTOR_DEPTH_EB_RESCUE_V36"
+  sector_depth_eb_odd_even_min_sigma: 5.0      # Exige PERIODO_AMBIGUO_PARIDAD + odd_even_sigma >= 5.0
+  sector_depth_eb_2p_min_delta_bic: 100.0      # Exige ΔBIC EB 2P >= 100.0 (excluido explícitamente PERIODO_ALIAS_0.5x)
+  sector_depth_eb_sub_sec_min_snr: 3.5         # Secundario dual confirmado >= 3.5σ en ambas curvas con profundidad > 15% de la primaria
+  tpf_centroid_veto_enabled: true              # Descarga recortes TessCut en los sectores elegidos (tope max_triceratops_sectors=6) y mide centroide/diferencia en TODOS los blancos
+  tpf_clear_fp_min_offset_arcsec: 18.0         # Umbral congelado (sin cambio): desplazamiento mínimo de centroide en sector ancla [arcsec]
+  tpf_clear_fp_min_sigma: 5.0                  # Umbral congelado (sin cambio): significancia mínima de desplazamiento y pico SNR en sector ancla [sigma]
+  tpf_cutout_size_pixels: 11                   # Estampilla TessCut 11x11 (231" x 231", estándar TESS)
+  tpf_max_search_radius_px: 4.2                # Radio máximo de búsqueda del pico respecto al blanco (~88.2")
+  tpf_min_transits_per_sector: 2               # Mínimo de tránsitos útiles en un sector para construir imagen diferencia mediana
+  tpf_neighbor_match_max_arcsec: 18.0          # Distancia máxima del centroide a una vecina Gaia DR3 para asociar contaminante
+  tpf_neighbor_closer_ratio: 0.65              # La vecina Gaia debe estar < 0.65 * offset_blanco
+  tpf_multisector_sky_agree_arcsec: 21.0       # Concordancia angular (1 píxel TESS) exigida para respaldo multisectorial sin cruce Gaia
+  # Refinamientos físicos v3.6 verificados en calibración ampliada (0/30 CP/KP afectados, EXO-01 detenido 6/6 sectores):
+  tpf_use_aperture_psf_dilution: true          # Integra PSF 2D de TESS sobre la apertura SPOC HDU 2 real de cada sector y usa Gaia RP (~banda TESS)
+  tpf_gaia_cone_arcsec: 95.0                   # Cono Gaia coherente con el radio de búsqueda TPF (4.2 px = 88.2" + margen)
+  tpf_multisector_confirm_min_sigma: 2.0       # Significancia mínima de offset del 2.º sector confirmador (el ancla sigue exigiendo >= 5.0σ y 18.0")
+  tpf_multisector_confirm_min_peak_snr: 5.0    # El 2.º sector confirmador sigue exigiendo pico SNR >= 5.0σ fuera de la apertura SPOC
+
+# Regla propia preregistrada v3.6 para binarias eclipsantes sobre el blanco (Tarea 3)
+# DECLARACION EXPLICITA: regla propia de Astro-Hunt v3.6 calibrada SOLO en calibración (seed=42 + seed=142);
+# NO es un criterio publicado de Giacalone et al. (2021).
+on_target_eb_rule:
+  enabled: true
+  rule_origin: "PROPRIETARY_ON_TARGET_EB_V36"
+  min_fpp_median: 0.50                  # Exige FPP_med >= 0.50 (zona no planetaria sobre el blanco)
+  min_fpp_q25: 0.50                     # Exige estabilidad entre semillas (Q25 >= 0.50; FAIL-CLOSED si falta, es None, vacío o NaN)
+  require_finite_fpp_q25: true          # Tarea 3 v3.6: nunca omitir condición fpp_q25 cuando viene ausente/inválido
+  max_nfpp_median: 0.10                 # Aplica a binarias sobre el blanco (NFPP > 0.10 ya lo rechaza Giacalone 2021)
+  odd_even_min_sigma: 3.5               # Exige PERIODO_AMBIGUO_PARIDAD (dBIC_par >= 2 y rel_diff >= 0.20) + odd_even_sigma >= 3.5
+  use_eb_2p_flagged: true               # Usa test físico ΔBIC EB 2P vs P (excluido PERIODO_ALIAS_0.5x)
+  exclude_half_period_alias_from_eb2p: true  # Protege planetas reales detectados en 0.5x (ej. TOI-1283.01 / HAT-P-17 b)
+  subthreshold_secondary_min_snr: 3.5   # Eclipse secundario moderado confirmado en AMBAS curvas (detrended >= 3.5 y raw >= 3.5, depth > 15%)
+  # Rescate preregistrado estricto en salidas DEGENERADO (solo señales 1D inequívocas, sin usar el FPP degenerado)
+  degenerate_eb_rescue_enabled: true
+  degenerate_rule_origin: "PROPRIETARY_DEGEN_EB_RESCUE_V36"
+  degenerate_odd_even_min_sigma: 5.0    # Exige PERIODO_AMBIGUO_PARIDAD + odd_even_sigma >= 5.0
+  degenerate_eb_2p_min_delta_bic: 100.0 # Exige evidencia fuerte ΔBIC EB 2P >= 100.0 (excluido PERIODO_ALIAS_0.5x)
+
+# Guardas posteriores a TRICERATOPS (Tarea 4 y pureza de PLANETA_PROBABLE — NUNCA envían a FALSO_POSITIVO)
+post_triceratops_guards:
+  # Tarea 4: si caja == PLANETA_PROBABLE y eb_2p_flagged == True -> NECESITA_REVISION (100% observable, sin fuga de p_ref_days)
+  probable_eb2p_to_review_enabled: true
+  probable_eb2p_rule_origin: "PROPRIETARY_PROBABLE_EB2P_GUARD_V36"
+  # Guarda astrofísica de pureza (calibrada en seed=142 sobre TOI-1645.01):
+  # Con P >= 2.0 d, un secundario dual fuerte (>= 4.5σ en ambas curvas) con profundidad > 3% de la primaria
+  # supera la ocultación térmica/reflejada de planetas típicos y requiere confirmación RV (NECESITA_REVISION, nunca FP).
+  probable_dual_secondary_to_review_enabled: true
+  probable_dual_secondary_min_period_days: 2.0
+  probable_dual_secondary_min_snr: 4.5
+  probable_dual_secondary_min_depth_ratio: 0.03
+  probable_dual_secondary_rule_origin: "PROPRIETARY_PROBABLE_SEC_GUARD_V36"
+
+# Triage bayesiano multisectorial en tres cajas mediante TRICERATOPS
+# Referencia: Giacalone et al. (2021), AJ, 161, 24 (doi:10.3847/1538-3881/abc6af)
+triceratops:
+  enabled: true                         # TRICERATOPS activo (sin cambio)
+  use_spoc_aperture: true               # Pasa la apertura SPOC real HDU 2 de cada sector (sin cambio)
+  max_triceratops_sectors: 6            # Tope de sectores pasados a TessCut por blanco (sin cambio)
+  fail_closed: true                     # Errores o salidas degeneradas sin rescate EB -> NECESITA_REVISION (sin cambio)
+  detect_degenerate_output: true        # Revisa TODAS las semillas corridas (corrige bug v3.4 de solo última semilla)
+  # --- Criterio unificado de uniformidad de probabilidades (Tarea 4: código = config = YAML = README) ---
+  # Justificación: `top_scenarios` redondea a 5 decimales (error hasta 1e-5); max - min <= 1e-4 con max < 0.25
+  # (en >= 3 escenarios) atrapa toda distribución uniforme 1/N de TRICERATOPS (N >= 12 -> 1/N <= 0.0833) incluso
+  # tras redondeo JSON, sin falsos positivos sobre distribuciones reales dominadas por un escenario.
+  degenerate_uniform_max_span: 0.0001   # max(prob) - min(prob) <= 1e-4
+  degenerate_uniform_max_prob: 0.25     # max(prob) < 0.25
+  degenerate_uniform_min_scenarios: 3   # al menos 3 escenarios
+  weak_neighbor_pruning_external: false # Verificado en triceratops.py:814-818,924 que ya poda internamente vecinas débiles
+  # --- Política de semillas v3.5 (`adaptive_iqr` con base fija de 3 semillas -> 5 en frontera) ---
+  # NOTA EXPLICITA: corre siempre las 3 semillas base [0, 1000, 2000] (salvo detención temprana por DEGENERADO),
+  # lo que permite calcular `box_if_v33_unanimity` exactamente sobre esas 3 semillas fijas. Si las 3 semillas
+  # caen en la misma región "lejos", concluye; en caso contrario escala a 5 semillas [0, 1000, 2000, 3000, 4000]
+  # y aplica el criterio [Q25, Q75]. Esto relaja fail-closed frente a la unanimidad estricta de 3 semillas de v3.3.
+  seed_policy_mode: "adaptive_iqr"      # "adaptive_iqr" (v3.5) vs "strict_unanimity" (v3.3; en v3.5 strict_unanimity SIEMPRE exige unanimidad)
+  require_seed_unanimity: false         # Solo aplica si seed_policy_mode == "strict_unanimity" (en cuyo caso se fuerza True)
+  adaptive_seed_offsets: [0, 1000, 2000, 3000, 4000]  # 3 semillas base [0,1000,2000] + 2 de desempate [3000,4000]
+  seed_offsets: [0, 1000, 2000]         # Las 3 semillas fijas de referencia para `box_if_v33_unanimity` y `strict_unanimity`
+  # --- Márgenes "lejos" unificados (Tarea 4: idénticos en config.yaml, triceratops_vetter.py y preregistro YAML) ---
+  # Nota: para REVISION no se impone mínimo de NFPP porque con FPP > 0.75 cualquier NFPP <= 0.10 (incluyendo 0.0)
+  # pertenece a NECESITA_REVISION y está lejos de todas las fronteras de cambio de caja.
+  adaptive_far_probable_max_fpp: 0.15   # Lejos de 0.50 en zona PLANETA_PROBABLE
+  adaptive_far_probable_max_nfpp: 0.0002 # Lejos de 1e-3 (factor 5x) en zona PLANETA_PROBABLE
+  adaptive_far_nfp_min_nfpp: 0.25       # Lejos de 0.10 (factor 2.5x) en zona FALSO_POSITIVO_NFP
+  adaptive_far_review_min_fpp: 0.75     # Lejos de 0.50 en zona interior de NECESITA_REVISION
+  adaptive_far_review_max_nfpp: 0.04    # Lejos de 0.10 en zona interior de NECESITA_REVISION (sin mínimo de NFPP)
+  retry_policy:
+    max_retries: 2                      # Reintentos preregistrados ante TRICERATOPS_ERROR (sin cambio)
+    retry_backoff_seconds: 3.0          # Espera entre reintentos [s] (sin cambio)
+    on_persistent_error: "NECESITA_REVISION"  # Destino fail-closed ante error persistente (sin cambio)
+  search_radius_pixels: 6               # Radio de vecinas en píxeles TESS (sin cambio)
+  n_mc_draws: 100000                    # N = 1e5 por semilla (sin cambio)
+  exptime_days: 0.00139                 # Cadencia de 2 minutos en días (sin cambio)
+  nsamples: 10                          # Sobremuestreo de integración (sin cambio)
+  max_folded_points: 180                # Puntos plegados máximos pasados a TRICERATOPS (sin cambio)
+  # --- Umbrales publicados en Giacalone et al. (2021), AJ, 161, 24 (SIN CAMBIOS) ---
+  validated_max_fpp: 0.015
+  validated_max_nfpp: 0.001
+  validated_max_rp_rearth: 8.0
+  likely_planet_max_fpp: 0.50
+  likely_planet_max_nfpp: 0.001
+  likely_nfp_min_nfpp: 0.10
+
+tpf_contamination:
+  # Parámetros de auditoría TPF/Gaia (sin cambio respecto a v3.3)
+  gaia_cone_arcsec: 75.0
+  tess_pixel_scale_arcsec: 21.0
+  psf_sigma_arcsec: 16.5
+  max_on_target_offset_arcsec: 10.5
+  ambiguous_offset_arcsec: 18.0
+  max_on_target_sigma: 3.5
+  eb_max_eclipse_frac: 0.50
+
+catalog_audit:
+  # Parámetros de auditoría de catálogos externos (sin cambio respecto a v3.3)
+  vsx_radius_arcsec: 60.0
+  simbad_radius_arcsec: 30.0
+  asassn_radius_arcsec: 30.0
+  exoplanet_radius_arcsec: 30.0
+  gaia_var_radius_arcsec: 15.0
+  tev_enabled: true
+  timeout_seconds: 15

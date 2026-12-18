@@ -1,0 +1,24 @@
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Local caches and temporary outputs
+data/manifests/
+data/triceratops_cache*/
+*.log
+.DS_Store
+Thumbs.db

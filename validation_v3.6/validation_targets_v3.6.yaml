@@ -1,0 +1,143 @@
+# Preregistro congelado de metas, politicas y hashes SHA-256 — Astro-Hunt v3.6
+# Subido a Google Drive ANTES de seleccionar o ejecutar el 8.o conjunto ciego independiente (seed=2033).
+version: "3.6.0"
+created_utc: "2026-12-18T03:33:04Z"
+date: "2026-12-18"
+authors: "Effy Viridis & Aetherios (planificacion y revision metodologica: Shoggothsito)"
+reference_paper: "Giacalone et al. (2021), AJ, 161, 24 (arXiv:2002.00691)"
+
+preregistered_targets_blind_v36:
+  blind_set_seed: 2033
+  extended_calibration_seed: 142
+  reference_calibration_seed: 42
+  blind_set_composition: "15 CP/KP + 15 FP (>= 2 sectores SPOC de 2 min, P in [0.25, 20.0] d, depth >= 300 ppm, 0 solapamiento por TIC, TOI, estrella base y coordenadas <15 arcsec con todos los conjuntos v2-v3.5, el 7.o ciego seed=2032, la calibracion ampliada seed=142 y las bases de inyecciones)"
+  cp_kp_not_rejected_min_pct: 80.0
+  fp_rejected_min_pct: 80.0
+  fp_goal_justification: "Se mantiene la meta preregistrada >= 80.0% porque las reglas congeladas de v3.6 alcanzan exactamente 16/20 (80.0%) FP rechazados en la calibracion ampliada aleatoria sin sesgo (seed=142), 10/10 (100.0%) en seed=42 y 26/30 (86.7%) en los 60 blancos combinados, manteniendo 27/30 (90.0%) CP/KP no rechazados y 0/30 FP en PLANETA_PROBABLE. Se deja constancia estadistica previa de que en una muestra finita de n=15 FP una tasa subyacente del 80-86% tiene dispersion binomial +/-10 pp (~1-2 blancos), y que binarias sobre el blanco sin secundario ni asimetria 1D o degenerados puros sin senal TPF permanecen estructuralmente en NECESITA_REVISION."
+  necesita_revision_max_pct: 40.0
+  fp_in_planeta_probable_target: 0
+  single_pid_only: true
+  forbid_warm_cache_on_blind: true
+
+published_triceratops_thresholds_untouched:
+  source: "Giacalone et al. (2021), AJ, 161, 24"
+  validated_fpp_max: 0.015
+  validated_nfpp_max: 0.001
+  validated_rp_max_rearth: 8.0
+  likely_planet_fpp_max: 0.50
+  likely_planet_nfpp_max: 0.001
+  nearby_fp_nfpp_min: 0.10
+  min_snr_1d: 8.5
+  max_planet_radius_rjup: 2.0
+
+frozen_policies_v36:
+  task1_auditable_tpf_centroid_gate:
+    enabled: true
+    applies_to: "TODOS los blancos que superan vetos duros 1D (incluido EXO-01 sin atajo especifico)"
+    source_cutouts: "astroquery.mast.Tesscut 11x11 en sectores elegidos por el pipeline (tope max_triceratops_sectors=6)"
+    tpf_clear_fp_min_offset_arcsec: 18.0
+    tpf_clear_fp_min_sigma: 5.0
+    tpf_max_search_radius_px: 4.2
+    tpf_min_transits_per_sector: 2
+    tpf_neighbor_match_max_arcsec: 18.0
+    tpf_neighbor_closer_ratio: 0.65
+    tpf_multisector_sky_agree_arcsec: 21.0
+    tpf_use_aperture_psf_dilution: true
+    tpf_gaia_cone_arcsec: 95.0
+    tpf_multisector_confirm_min_sigma: 2.0
+    tpf_multisector_confirm_min_peak_snr: 5.0
+    refinement_physics_rationale: "Integra la PSF gaussiana 2D de TESS (sigma=16.5 arcsec) sobre la mascara real de apertura SPOC HDU 2 de cada sector y usa magnitud Gaia RP (~banda roja de TESS) con cono 95 arcsec (coherente con radio 4.2 px = 88.2 arcsec); el sector ancla mantiene congelados 18.0 arcsec, 5.0 sigma y pk>=5.0 sigma, mientras un segundo sector independiente fuera de apertura con pk>=5.0 sigma y off_sig>=2.0 sigma dentro de 21.0 arcsec confirma concordancia celeste multisectorial. Verificado en calibracion ampliada: 0/30 CP/KP afectados, EXO-01 detenido 6/6 sectores."
+    per_sector_audit_saved_in_csv_and_json: true
+    csv_summary_columns: ["tpf_per_sector_json", "tpf_n_clear_fp", "tpf_n_on_target_strong", "tpf_block_reason"]
+  task2_sector_depth_eb_rescue:
+    enabled: true
+    rule_origin: "PROPRIETARY_SECTOR_DEPTH_EB_RESCUE_V36"
+    explicit_non_published_declaration: "DECLARACION EXPLICITA: Regla PROPIA de Astro-Hunt v3.6 independiente de TRICERATOPS, calibrada exclusivamente en los 60 blancos de calibracion (0/30 costo CP/KP, 2/30 FP rescatados) y verificada en 209 inyecciones estandar v3.4 (0/209 FPR)."
+    odd_even_min_sigma_with_parity_flag: 5.0
+    eb_2p_min_delta_bic: 100.0
+    exclude_half_period_alias_from_eb2p: true
+    dual_secondary_min_snr: 3.5
+    dual_secondary_min_depth_ratio: 0.15
+  task3_proprietary_on_target_eb_rule_and_fpp_q25_fail_closed:
+    enabled: true
+    rule_origin: "PROPRIETARY_ON_TARGET_EB_V36"
+    degenerate_rule_origin: "PROPRIETARY_DEGEN_EB_RESCUE_V36"
+    explicit_non_published_declaration: "DECLARACION EXPLICITA: Regla PROPIA de Astro-Hunt v3.6, NO criterio publicado de Giacalone et al. (2021)."
+    min_fpp_median: 0.50
+    min_fpp_q25: 0.50
+    require_finite_fpp_q25: true
+    fail_closed_on_missing_empty_none_nan_fpp_q25: true
+    max_nfpp_median: 0.10
+    odd_even_min_sigma_with_parity_flag: 3.5
+    use_eb_2p_flagged: true
+    exclude_half_period_alias_from_eb2p: true
+    subthreshold_secondary_min_snr: 3.5
+    saves_secondary_depth_ppm_and_raw_in_csv: true
+    degenerate_eb_rescue_enabled: true
+    degenerate_odd_even_min_sigma: 5.0
+    degenerate_eb_2p_min_delta_bic: 100.0
+  task4_post_triceratops_probable_guards:
+    never_routes_to_falso_positivo: true
+    probable_eb2p_to_review_enabled: true
+    probable_eb2p_rule_origin: "PROPRIETARY_PROBABLE_EB2P_GUARD_V36"
+    probable_eb2p_observable_only_no_pref_leakage: true
+    probable_dual_secondary_to_review_enabled: true
+    probable_dual_secondary_rule_origin: "PROPRIETARY_PROBABLE_SEC_GUARD_V36"
+    probable_dual_secondary_min_period_days: 2.0
+    probable_dual_secondary_min_snr: 4.5
+    probable_dual_secondary_min_depth_ratio: 0.03
+  task5_preregistration_exclusions_and_seed_policy:
+    verifier_function: "verify_frozen_preregistration_v36"
+    reads_yaml_keys: ["sha256_hashes", "created_utc"]
+    separate_yaml_sha256_manifest: "validation_targets_v3.6.sha256.json"
+    exclusions_file: "data/excluded_prior_targets_v2_to_v35.json"
+    explicitly_excludes_blind_v35_and_cal_ext: true
+    degenerate_checked_across_all_seeds: true
+    uniform_prob_criterion:
+      max_minus_min_le: 0.0001
+      max_prob_lt: 0.25
+      min_scenarios: 3
+    seed_policy_mode: "adaptive_iqr"
+    n_mc_draws: 100000
+    base_fixed_seed_offsets: [0, 1000, 2000]
+    borderline_extra_seed_offsets: [3000, 4000]
+    box_if_v33_unanimity_computed_on_fixed_offsets: [0, 1000, 2000]
+    far_boundaries_unified:
+      adaptive_far_probable_max_fpp: 0.15
+      adaptive_far_probable_max_nfpp: 0.0002
+      adaptive_far_nfp_min_nfpp: 0.25
+      adaptive_far_review_min_fpp: 0.75
+      adaptive_far_review_max_nfpp: 0.04
+    relaxes_fail_closed_vs_v33_unanimity: true
+
+calibration_anchor_summary_v36:
+  variants_backup_csv: "data/calibration_variants_v3.6/calibration_variants_per_target_v3.6.csv"
+  variants_backup_json: "data/calibration_variants_v3.6/calibration_variants_summary_v3.6.json"
+  seed42_n20: "CP=10/10 (100.0%), FP=10/10 (100.0%), REV=2/20 (10.0%), FP_PROB=0, TPF=0/2, SD_EB=0/0, EB=0/2, T4=0, SEC_G=0"
+  seed142_extended_n40: "CP=17/20 (85.0%), FP=16/20 (80.0%), REV=13/40 (32.5%), FP_PROB=0, TPF=0/4, SD_EB=0/2, EB=0/0, T4=0, SEC_G=1"
+  combined_n60: "CP=27/30 (90.0%), FP=26/30 (86.7%), REV=15/60 (25.0%), FP_PROB=0, TPF=0/6, SD_EB=0/2, EB=0/2, T4=0, SEC_G=1"
+  exo01_tpf_stopped_before_triceratops: "70.88 arcsec (66.12 sigma, S94, 6/6 sectores) hacia Gaia DR3 5260492200594496384"
+
+sha256_hashes:
+  "config.yaml": "a1dd5b0a66afc1f944a3267329bf27d561ebca9942d0da17c85e727c08e1b156"
+  "requirements.txt": "e631dbd5610f8997d5e49f4c6b010fb04c2cc40e25ea4579702bfa1da63e5cf2"
+  "src/anomaly_detector.py": "4d4177af8cf330191d79fedd4895f6cb1e675bbef315925d29129108cfe5915e"
+  "src/catalog_auditor.py": "c29f369b6b2cd3347f4b89e7373830b7a523261adff0f71d3670264f0fd29cd4"
+  "src/catalog_client.py": "2d4167b0ebb45bb11773bb0e07c27f23ea668f1c10512743d46453993e306241"
+  "src/config_loader.py": "5c838b2fd4e58a79421dae918f7b88075bc311fd4a9195753666d8ac9506c2a8"
+  "src/fetch_regression_data.py": "040da1b918c662f6a9377de7dd4ca89fdbe324e89ae28d734b7497305000ee62"
+  "src/multisector_loader.py": "5ebb3017699de2dc07cf6e5ea49b7d49173264652d522cd277d00cb349699db1"
+  "src/run_validation_suite_v34.py": "9d8782475369549df6941aa0f882d00239e667dc4f40ade1c54e2f6f0b5004f8"
+  "src/run_validation_suite_v35.py": "6d70829203bbf9b4a161bbd18047abcbf2150319067e8856b86e403e4997a399"
+  "src/run_validation_suite_v36.py": "51ebeb3d6002363147551e7e116a5f1da8c82e54904b906ddb7f6d06c4b7b258"
+  "src/tpf_vetting.py": "c438105c53e7918f0112386e1d03d0856e9ef54af4fd5d1cc84fd28cf01ecc91"
+  "src/transit_hunter.py": "ed0512a7710ac76f97cb4f16c477389f35d2cb932e19ce54f3ea6a27f205f01b"
+  "src/triceratops_vetter.py": "e22673bfb0d43f46e82fa44cd858ea77d6fedf1782df0eb9027f712f6ac6e52d"
+  "tests/test_pipeline.py": "7f63059e2ceee846a4a78dd646edf3e075ab09cde089764a2be0c29609771aa1"
+  "data/exofop_toi_snapshot.csv": "f13c1799b2b1884fabe67f30a992b8ec19702b2814703c4cf6b28a95a4c55132"
+  "data/expected_regression_sha256.json": "65d80c6777eb0bad0de8c80e47cbf08ea11a25638dd10e545ef86c3d6fe68053"
+  "data/excluded_prior_targets_v2_to_v35.json": "f9fa2c81523e711d2099d1a0240bff5b95aa71ad65a30a28495f8002ba064fa2"
+  "data/calibration_extended_v3.6_seed142.json": "eb42d70288baf9b09f781eb308681dea5eac6a882bab3ef6a4f71117a8dfa9ca"
+  "data/validation_suite_v3.2_report.json": "dc0078938a45ea41d12f219645b0feb9feb9a0bd6c098f78e8c4dd8a31a9036e"
+  "data/blind_set_v3.5_seed2032.json": "166347a1354d4cedd65907951e2e5116db4219cd2781c2d1878c23352006629f"
+  "data/calibration_variants_v3.6/calibration_variants_summary_v3.6.json": "d0177629cffeb939062d4116f99c63dd727792905672152e1eb7223c22889891"

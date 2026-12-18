@@ -1,0 +1,144 @@
+[2026-12-18T02:43:59Z] [PID=16684] [MODE=build-exclusions] === START mode=build-exclusions workers=2 ===
+[2026-12-18T02:43:59Z] [PID=16684] [MODE=build-exclusions] Exclusiones v2–v3.5 (+cal_ext) guardadas en excluded_prior_targets_v2_to_v35.json: 690 TICs, 291 TOIs, 271 estrellas
+[2026-12-18T02:43:59Z] [PID=16684] [MODE=build-exclusions] === END mode=build-exclusions ===
+[2026-12-18T02:44:11Z] [PID=19828] [MODE=calibrate] === START mode=calibrate workers=4 ===
+[2026-12-18T02:44:11Z] [PID=19828] [MODE=calibrate] Ejecutando regresión EXO-01 (TIC 141708335) con compuerta TPF generalizada v3.6
+[2026-12-18T02:45:38Z] [PID=19828] [MODE=calibrate]   EXO-01 -> box=FALSO_POSITIVO, TPF_off=70.88" (66.12σ, S94, n_clear=6, contam=5260492200594496384), passed_regression=True
+[2026-12-18T02:45:38Z] [PID=19828] [MODE=calibrate] Iniciando evaluación de calibration_seed42_v3.6 (20 blancos, workers=4, cache=True)
+[2026-12-18T02:47:48Z] [PID=19828] [MODE=calibrate]   TOI-172.01   (CP) -> P=9.476773 (EXACTO), SNR=60.99, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T02:47:52Z] [PID=19828] [MODE=calibrate]   TOI-329.01   (CP) -> P=5.704342 (EXACTO), SNR=20.99, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T02:48:03Z] [PID=19828] [MODE=calibrate]   TOI-682.01   (CP) -> P=6.839215 (EXACTO), SNR=71.9, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T02:48:15Z] [PID=19828] [MODE=calibrate]   TOI-1130.01  (CP) -> P=8.349624 (EXACTO), SNR=245.39, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T02:50:12Z] [PID=19828] [MODE=calibrate]   TOI-4521.01  (KP) -> P=3.071696 (EXACTO), SNR=137.51, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T02:50:50Z] [PID=19828] [MODE=calibrate]   TOI-1068.01  (KP) -> P=3.181067 (EXACTO), SNR=72.73, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T02:51:30Z] [PID=19828] [MODE=calibrate]   TOI-185.01   (KP) -> P=0.941452 (EXACTO), SNR=1882.01, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T02:52:57Z] [PID=19828] [MODE=calibrate]   TOI-595.01   (FP) -> P=14.271041 (NO_RECUPERADO), SNR=10.65, TPF_FP=True, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T02:53:13Z] [PID=19828] [MODE=calibrate]   TOI-250.01   (KP) -> P=1.628426 (EXACTO), SNR=375.13, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T02:53:15Z] [PID=19828] [MODE=calibrate]   TOI-3137.01  (FP) -> P=1.882373 (EXACTO), SNR=161.07, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T02:53:20Z] [PID=19828] [MODE=calibrate]   TOI-783.01   (CP) -> P=8.112518 (EXACTO), SNR=27.67, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T02:53:42Z] [PID=19828] [MODE=calibrate]   TOI-366.01   (FP) -> P=1.702595 (EXACTO), SNR=27.84, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T02:54:04Z] [PID=19828] [MODE=calibrate]   TOI-4394.01  (FP) -> P=1.491966 (EXACTO), SNR=36.83, TPF_FP=True, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T02:54:47Z] [PID=19828] [MODE=calibrate]   TOI-459.01   (FP) -> P=4.429112 (EXACTO), SNR=38.0, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T02:54:54Z] [PID=19828] [MODE=calibrate]   TOI-2206.01  (KP) -> P=1.769039 (EXACTO), SNR=195.16, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=5]
+[2026-12-18T02:57:14Z] [PID=19828] [MODE=calibrate]   TOI-217.01   (FP) -> P=3.13862 (EXACTO), SNR=65.59, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T02:57:28Z] [PID=19828] [MODE=calibrate]   TOI-2958.01  (FP) -> P=1.99049 (EXACTO), SNR=56.59, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T02:59:47Z] [PID=19828] [MODE=calibrate]   TOI-5041.01  (FP) -> P=0.733915 (EXACTO), SNR=60.87, TPF_FP=False, SD_EB=False, EB=True, T4=False, box=FALSO_POSITIVO [seeds=5]
+[2026-12-18T02:59:56Z] [PID=19828] [MODE=calibrate]   TOI-187.01   (FP) -> P=0.51259 (ALIAS_0.5x), SNR=459.99, TPF_FP=False, SD_EB=False, EB=True, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:02:02Z] [PID=19828] [MODE=calibrate]   TOI-3313.01  (FP) -> P=2.137489 (EXACTO), SNR=18.29, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:02:02Z] [PID=19828] [MODE=calibrate] Fin calibration_seed42_v3.6 en 984.5s: CP_no_rej=10/10 (100.0%), FP_rej=10/10 (100.0%), REV=2/20 (10.0%), FP_en_PROB=0, degen=0, TPF_FP=2 (CP=0, FP=2), SD_EB=0 (CP=0, FP=0), EB=2 (CP=0, FP=2), T4=0, SEC_G=0, seed_dis=1, PROB_p_err=0
+[2026-12-18T03:02:02Z] [PID=19828] [MODE=calibrate] Iniciando evaluación de calibration_extended_seed142_v3.6 (40 blancos, workers=4, cache=True)
+[2026-12-18T03:03:50Z] [PID=19828] [MODE=calibrate]   TOI-778.01   (CP) -> P=4.633621 (EXACTO), SNR=382.06, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:04:02Z] [PID=19828] [MODE=calibrate]   TOI-3636.01  (KP) -> P=4.21806 (EXACTO), SNR=86.59, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:06:56Z] [PID=19828] [MODE=calibrate]   TOI-2081.01  (CP) -> P=10.504918 (EXACTO), SNR=15.96, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:07:05Z] [PID=19828] [MODE=calibrate]   TOI-2768.01  (CP) -> P=1.508943 (EXACTO), SNR=15.99, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=5]
+[2026-12-18T03:07:51Z] [PID=19828] [MODE=calibrate]   TOI-1283.01  (KP) -> P=5.169291 (ALIAS_0.5x), SNR=579.08, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=0]
+[2026-12-18T03:08:52Z] [PID=19828] [MODE=calibrate]   TOI-4595.01  (KP) -> P=3.770616 (EXACTO), SNR=19.22, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:10:26Z] [PID=19828] [MODE=calibrate]   TOI-4517.01  (KP) -> P=1.208973 (EXACTO), SNR=31.13, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:10:27Z] [PID=19828] [MODE=calibrate]   TOI-5799.01  (CP) -> P=4.164429 (EXACTO), SNR=17.83, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:11:00Z] [PID=19828] [MODE=calibrate]   TOI-4621.01  (KP) -> P=4.519495 (EXACTO), SNR=147.99, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:12:10Z] [PID=19828] [MODE=calibrate]   TOI-5218.01  (CP) -> P=4.291273 (EXACTO), SNR=41.25, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=0]
+[2026-12-18T03:12:15Z] [PID=19828] [MODE=calibrate]   TOI-4471.01  (KP) -> P=3.243235 (EXACTO), SNR=46.31, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:13:11Z] [PID=19828] [MODE=calibrate]   TOI-5958.01  (CP) -> P=2.306173 (EXACTO), SNR=11.19, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:13:20Z] [PID=19828] [MODE=calibrate]   TOI-1260.01  (CP) -> P=3.127446 (EXACTO), SNR=28.26, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:13:43Z] [PID=19828] [MODE=calibrate]   TOI-2127.01  (KP) -> P=5.508079 (EXACTO), SNR=169.86, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:14:45Z] [PID=19828] [MODE=calibrate]   TOI-751.01   (KP) -> P=4.722841 (EXACTO), SNR=183.54, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:16:08Z] [PID=19828] [MODE=calibrate]   TOI-3362.01  (CP) -> P=18.094952 (EXACTO), SNR=53.65, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:17:27Z] [PID=19828] [MODE=calibrate]   TOI-5968.02  (CP) -> P=9.214842 (EXACTO), SNR=14.36, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:17:58Z] [PID=19828] [MODE=calibrate]   TOI-7396.01  (KP) -> P=14.858629 (EXACTO), SNR=13.01, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:18:16Z] [PID=19828] [MODE=calibrate]   TOI-1946.01  (FP) -> P=10.880564 (EXACTO), SNR=54.01, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=0]
+[2026-12-18T03:18:38Z] [PID=19828] [MODE=calibrate]   TOI-4048.01  (FP) -> P=1.971304 (EXACTO), SNR=9.36, TPF_FP=True, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:18:41Z] [PID=19828] [MODE=calibrate]   TOI-6016.01  (CP) -> P=4.023597 (EXACTO), SNR=144.55, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:18:52Z] [PID=19828] [MODE=calibrate]   TOI-922.01   (FP) -> P=9.471377 (EXACTO), SNR=107.59, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:18:57Z] [PID=19828] [MODE=calibrate]   TOI-2177.01  (KP) -> P=3.522477 (EXACTO), SNR=62.3, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=5]
+[2026-12-18T03:19:15Z] [PID=19828] [MODE=calibrate]   TOI-2664.01  (FP) -> P=3.960321 (EXACTO), SNR=68.5, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:19:27Z] [PID=19828] [MODE=calibrate]   TOI-1512.01  (FP) -> P=1.597033 (EXACTO), SNR=36.68, TPF_FP=True, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:20:22Z] [PID=19828] [MODE=calibrate]   TOI-1645.01  (FP) -> P=2.172054 (EXACTO), SNR=835.99, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=3]
+[2026-12-18T03:22:25Z] [PID=19828] [MODE=calibrate]   TOI-1704.01  (FP) -> P=3.930062 (EXACTO), SNR=47.16, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:22:37Z] [PID=19828] [MODE=calibrate]   TOI-4337.01  (FP) -> P=2.288624 (EXACTO), SNR=22.12, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:22:53Z] [PID=19828] [MODE=calibrate]   TOI-2452.01  (FP) -> P=13.841617 (NO_RECUPERADO), SNR=23.9, TPF_FP=False, SD_EB=True, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:23:07Z] [PID=19828] [MODE=calibrate]   TOI-549.01   (FP) -> P=0.515898 (EXACTO), SNR=120.45, TPF_FP=False, SD_EB=True, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:23:22Z] [PID=19828] [MODE=calibrate]   TOI-3004.01  (FP) -> P=3.292171 (EXACTO), SNR=28.7, TPF_FP=True, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:23:59Z] [PID=19828] [MODE=calibrate]   TOI-4233.01  (FP) -> P=0.578756 (NO_RECUPERADO), SNR=24.8, TPF_FP=True, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:24:33Z] [PID=19828] [MODE=calibrate]   TOI-1340.01  (FP) -> P=8.586322 (EXACTO), SNR=47.69, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:24:38Z] [PID=19828] [MODE=calibrate]   TOI-1132.01  (FP) -> P=1.550297 (EXACTO), SNR=25.27, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:25:26Z] [PID=19828] [MODE=calibrate]   TOI-3981.01  (FP) -> P=16.271861 (NO_RECUPERADO), SNR=13.91, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:26:03Z] [PID=19828] [MODE=calibrate]   TOI-258.01   (FP) -> P=3.190153 (EXACTO), SNR=49.18, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:26:41Z] [PID=19828] [MODE=calibrate]   TOI-430.01   (FP) -> P=0.586486 (EXACTO), SNR=29.92, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:27:56Z] [PID=19828] [MODE=calibrate]   TOI-3957.01  (FP) -> P=1.589167 (EXACTO), SNR=22.49, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:28:43Z] [PID=19828] [MODE=calibrate]   TOI-463.01   (FP) -> P=1.267024 (ALIAS_0.5x), SNR=101.82, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:32:14Z] [PID=19828] [MODE=calibrate]   TOI-1376.01  (FP) -> P=1.738072 (EXACTO), SNR=20.08, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:32:14Z] [PID=19828] [MODE=calibrate] Fin calibration_extended_seed142_v3.6 en 1812.0s: CP_no_rej=17/20 (85.0%), FP_rej=16/20 (80.0%), REV=13/40 (32.5%), FP_en_PROB=0, degen=0, TPF_FP=4 (CP=0, FP=4), SD_EB=2 (CP=0, FP=2), EB=0 (CP=0, FP=0), T4=0, SEC_G=1, seed_dis=5, PROB_p_err=0
+[2026-12-18T03:32:14Z] [PID=19828] [MODE=calibrate] === END mode=calibrate ===
+[2026-12-18T03:33:04Z] [PID=24908] [MODE=verify-prereg] Preregistro SHA-256 VERIFICADO (validation_targets_v3.6.yaml, created_utc=2026-12-18T03:33:04Z, n_files=22, yaml_sha256=6fb5bfdee6ce6c31...): config.yaml, data/blind_set_v3.5_seed2032.json, data/calibration_extended_v3.6_seed142.json, data/calibration_variants_v3.6/calibration_variants_summary_v3.6.json, data/excluded_prior_targets_v2_to_v35.json, data/exofop_toi_snapshot.csv, data/expected_regression_sha256.json, data/validation_suite_v3.2_report.json, requirements.txt, src/anomaly_detector.py, src/catalog_auditor.py, src/catalog_client.py, src/config_loader.py, src/fetch_regression_data.py, src/multisector_loader.py, src/run_validation_suite_v34.py, src/run_validation_suite_v35.py, src/run_validation_suite_v36.py, src/tpf_vetting.py, src/transit_hunter.py, src/triceratops_vetter.py, tests/test_pipeline.py
+[2026-12-18T03:35:36Z] [PID=30284] [MODE=select-blind-v36] === START mode=select-blind-v36 workers=2 ===
+[2026-12-18T03:35:36Z] [PID=30284] [MODE=select-blind-v36] Preregistro SHA-256 VERIFICADO (validation_targets_v3.6.yaml, created_utc=2026-12-18T03:33:04Z, n_files=22, yaml_sha256=6fb5bfdee6ce6c31...): config.yaml, data/blind_set_v3.5_seed2032.json, data/calibration_extended_v3.6_seed142.json, data/calibration_variants_v3.6/calibration_variants_summary_v3.6.json, data/excluded_prior_targets_v2_to_v35.json, data/exofop_toi_snapshot.csv, data/expected_regression_sha256.json, data/validation_suite_v3.2_report.json, requirements.txt, src/anomaly_detector.py, src/catalog_auditor.py, src/catalog_client.py, src/config_loader.py, src/fetch_regression_data.py, src/multisector_loader.py, src/run_validation_suite_v34.py, src/run_validation_suite_v35.py, src/run_validation_suite_v36.py, src/tpf_vetting.py, src/transit_hunter.py, src/triceratops_vetter.py, tests/test_pipeline.py
+[2026-12-18T03:35:36Z] [PID=30284] [MODE=select-blind-v36] Seleccionando 8.º conjunto ciego independiente (seed=2033)
+[2026-12-18T03:35:36Z] [PID=30284] [MODE=select-blind-v36]   Exclusiones previas v2–v3.5 (+cal_ext) cargadas: 690 TICs, 291 TOIs, 271 estrellas base
+[2026-12-18T03:35:44Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-169.01 (TIC 183120439, CP, P=2.255d, 6 sec)
+[2026-12-18T03:35:52Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-5087.01 (TIC 18310799, KP, P=17.307d, 3 sec)
+[2026-12-18T03:35:59Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-495.01 (TIC 22529346, KP, P=1.275d, 7 sec)
+[2026-12-18T03:36:04Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-452.01 (TIC 139733308, KP, P=4.763d, 7 sec)
+[2026-12-18T03:36:09Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-163.01 (TIC 179317684, CP, P=4.231d, 34 sec)
+[2026-12-18T03:36:14Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-5795.01 (TIC 151724385, CP, P=6.141d, 3 sec)
+[2026-12-18T03:36:21Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-2129.01 (TIC 101721385, KP, P=4.628d, 5 sec)
+[2026-12-18T03:36:31Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-5093.01 (TIC 63189173, KP, P=2.298d, 4 sec)
+[2026-12-18T03:36:39Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-1442.01 (TIC 235683377, CP, P=0.409d, 43 sec)
+[2026-12-18T03:36:46Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-7908.01 (TIC 391880567, KP, P=6.212d, 2 sec)
+[2026-12-18T03:36:54Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-2459.01 (TIC 192790476, CP, P=19.105d, 6 sec)
+[2026-12-18T03:37:01Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-521.01 (TIC 27649847, CP, P=1.543d, 7 sec)
+[2026-12-18T03:37:08Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-5094.01 (TIC 19028197, KP, P=3.337d, 5 sec)
+[2026-12-18T03:37:15Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-3082.01 (TIC 428699140, CP, P=1.927d, 2 sec)
+[2026-12-18T03:37:26Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-491.01 (TIC 468987719, KP, P=3.333d, 8 sec)
+[2026-12-18T03:37:32Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-5447.01 (TIC 239722954, FP, P=1.496d, 2 sec)
+[2026-12-18T03:37:41Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-273.01 (TIC 279740441, FP, P=0.742d, 7 sec)
+[2026-12-18T03:38:03Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-6116.01 (TIC 364408162, FP, P=3.126d, 4 sec)
+[2026-12-18T03:38:23Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-497.01 (TIC 108645766, FP, P=2.974d, 2 sec)
+[2026-12-18T03:38:43Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-5258.01 (TIC 147895461, FP, P=0.592d, 2 sec)
+[2026-12-18T03:39:00Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-4462.01 (TIC 76420654, FP, P=4.913d, 2 sec)
+[2026-12-18T03:39:08Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-3644.01 (TIC 445496795, FP, P=1.832d, 2 sec)
+[2026-12-18T03:39:27Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-2874.01 (TIC 123106490, FP, P=3.300d, 2 sec)
+[2026-12-18T03:39:56Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-484.01 (TIC 427348923, FP, P=4.729d, 2 sec)
+[2026-12-18T03:40:08Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-4569.01 (TIC 149126400, FP, P=1.225d, 22 sec)
+[2026-12-18T03:40:18Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-4610.01 (TIC 1950736, FP, P=3.113d, 2 sec)
+[2026-12-18T03:40:39Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-2150.01 (TIC 230267547, FP, P=2.226d, 2 sec)
+[2026-12-18T03:40:48Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-2153.01 (TIC 406855039, FP, P=2.718d, 28 sec)
+[2026-12-18T03:40:55Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-5075.01 (TIC 23113034, FP, P=1.713d, 2 sec)
+[2026-12-18T03:41:14Z] [PID=30284] [MODE=select-blind-v36]   Elegido TOI-632.01 (TIC 349790953, FP, P=1.552d, 25 sec)
+[2026-12-18T03:41:14Z] [PID=30284] [MODE=select-blind-v36] 8.º conjunto ciego guardado en blind_set_v3.6_seed2033.json (30 blancos, 0 solapamiento TIC/TOI/estrella/<15").
+[2026-12-18T03:41:14Z] [PID=30284] [MODE=select-blind-v36] === END mode=select-blind-v36 ===
+[2026-12-18T03:41:27Z] [PID=3752] [MODE=blind-v36] === START mode=blind-v36 workers=4 ===
+[2026-12-18T03:41:27Z] [PID=3752] [MODE=blind-v36] Preregistro SHA-256 VERIFICADO (validation_targets_v3.6.yaml, created_utc=2026-12-18T03:33:04Z, n_files=22, yaml_sha256=6fb5bfdee6ce6c31...): config.yaml, data/blind_set_v3.5_seed2032.json, data/calibration_extended_v3.6_seed142.json, data/calibration_variants_v3.6/calibration_variants_summary_v3.6.json, data/excluded_prior_targets_v2_to_v35.json, data/exofop_toi_snapshot.csv, data/expected_regression_sha256.json, data/validation_suite_v3.2_report.json, requirements.txt, src/anomaly_detector.py, src/catalog_auditor.py, src/catalog_client.py, src/config_loader.py, src/fetch_regression_data.py, src/multisector_loader.py, src/run_validation_suite_v34.py, src/run_validation_suite_v35.py, src/run_validation_suite_v36.py, src/tpf_vetting.py, src/transit_hunter.py, src/triceratops_vetter.py, tests/test_pipeline.py
+[2026-12-18T03:41:27Z] [PID=3752] [MODE=blind-v36] Iniciando evaluación de validation_blind_v3.6 (30 blancos, workers=4, cache=False)
+[2026-12-18T03:43:12Z] [PID=3752] [MODE=blind-v36]   TOI-5087.01  (KP) -> P=17.307408 (EXACTO), SNR=30.36, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:44:52Z] [PID=3752] [MODE=blind-v36]   TOI-169.01   (CP) -> P=2.255434 (EXACTO), SNR=78.95, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:44:59Z] [PID=3752] [MODE=blind-v36]   TOI-495.01   (KP) -> P=1.274926 (EXACTO), SNR=1339.82, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:45:27Z] [PID=3752] [MODE=blind-v36]   TOI-452.01   (KP) -> P=4.763387 (EXACTO), SNR=216.83, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:46:51Z] [PID=3752] [MODE=blind-v36]   TOI-5795.01  (CP) -> P=6.140579 (EXACTO), SNR=52.17, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:47:13Z] [PID=3752] [MODE=blind-v36]   TOI-2129.01  (KP) -> P=4.627696 (EXACTO), SNR=217.44, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:47:26Z] [PID=3752] [MODE=blind-v36]   TOI-163.01   (CP) -> P=4.231182 (EXACTO), SNR=338.54, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:47:27Z] [PID=3752] [MODE=blind-v36]   TOI-5093.01  (KP) -> P=2.298423 (EXACTO), SNR=216.31, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:49:03Z] [PID=3752] [MODE=blind-v36]   TOI-2459.01  (CP) -> P=6.368236 (ALIAS_0.33x), SNR=26.72, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=0]
+[2026-12-18T03:50:12Z] [PID=3752] [MODE=blind-v36]   TOI-521.01   (CP) -> P=1.542854 (EXACTO), SNR=22.21, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:51:09Z] [PID=3752] [MODE=blind-v36]   TOI-5094.01  (KP) -> P=3.336669 (EXACTO), SNR=201.14, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:51:36Z] [PID=3752] [MODE=blind-v36]   TOI-1442.01  (CP) -> P=0.409066 (EXACTO), SNR=26.95, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:51:50Z] [PID=3752] [MODE=blind-v36]   TOI-5447.01  (FP) -> P=1.495841 (EXACTO), SNR=7.27, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:52:08Z] [PID=3752] [MODE=blind-v36]   TOI-3082.01  (CP) -> P=1.926777 (EXACTO), SNR=23.21, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=3]
+[2026-12-18T03:52:57Z] [PID=3752] [MODE=blind-v36]   TOI-273.01   (FP) -> P=0.742008 (EXACTO), SNR=39.04, TPF_FP=True, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:53:14Z] [PID=3752] [MODE=blind-v36]   TOI-7908.01  (KP) -> P=6.212424 (EXACTO), SNR=10.79, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:53:18Z] [PID=3752] [MODE=blind-v36]   TOI-497.01   (FP) -> P=2.975726 (EXACTO), SNR=14.28, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:55:00Z] [PID=3752] [MODE=blind-v36]   TOI-491.01   (KP) -> P=3.332673 (EXACTO), SNR=152.86, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:55:52Z] [PID=3752] [MODE=blind-v36]   TOI-4462.01  (FP) -> P=4.914065 (EXACTO), SNR=28.42, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=PLANETA_PROBABLE [seeds=5]
+[2026-12-18T03:56:23Z] [PID=3752] [MODE=blind-v36]   TOI-6116.01  (FP) -> P=3.12561 (EXACTO), SNR=41.32, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:57:02Z] [PID=3752] [MODE=blind-v36]   TOI-484.01   (FP) -> P=4.728661 (EXACTO), SNR=18.57, TPF_FP=True, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:57:16Z] [PID=3752] [MODE=blind-v36]   TOI-5258.01  (FP) -> P=0.592115 (EXACTO), SNR=24.77, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=5]
+[2026-12-18T03:57:33Z] [PID=3752] [MODE=blind-v36]   TOI-4610.01  (FP) -> P=3.110591 (EXACTO), SNR=7.85, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:57:55Z] [PID=3752] [MODE=blind-v36]   TOI-2150.01  (FP) -> P=2.223149 (EXACTO), SNR=28.44, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:58:40Z] [PID=3752] [MODE=blind-v36]   TOI-2153.01  (FP) -> P=2.718301 (EXACTO), SNR=34.17, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T03:58:45Z] [PID=3752] [MODE=blind-v36]   TOI-4569.01  (FP) -> P=1.225403 (EXACTO), SNR=12.63, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=NECESITA_REVISION [seeds=0]
+[2026-12-18T03:59:24Z] [PID=3752] [MODE=blind-v36]   TOI-2874.01  (FP) -> P=1.650774 (ALIAS_0.5x), SNR=24.4, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T03:59:46Z] [PID=3752] [MODE=blind-v36]   TOI-632.01   (FP) -> P=1.552115 (EXACTO), SNR=152.61, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=0]
+[2026-12-18T04:02:00Z] [PID=3752] [MODE=blind-v36]   TOI-3644.01  (FP) -> P=1.83176 (EXACTO), SNR=17.83, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T04:02:53Z] [PID=3752] [MODE=blind-v36]   TOI-5075.01  (FP) -> P=0.856354 (ALIAS_0.5x), SNR=27.2, TPF_FP=False, SD_EB=False, EB=False, T4=False, box=FALSO_POSITIVO [seeds=3]
+[2026-12-18T04:02:53Z] [PID=3752] [MODE=blind-v36] Fin validation_blind_v3.6 en 1286.7s: CP_no_rej=14/15 (93.3%), FP_rej=12/15 (80.0%), REV=5/30 (16.7%), FP_en_PROB=1, degen=0, TPF_FP=2 (CP=0, FP=2), SD_EB=0 (CP=0, FP=0), EB=0 (CP=0, FP=0), T4=0, SEC_G=0, seed_dis=0, PROB_p_err=0
+[2026-12-18T04:02:55Z] [PID=3752] [MODE=blind-v36] === END mode=blind-v36 ===
+[2026-12-18T04:03:32Z] [PID=8708] [MODE=verify-prereg] Preregistro SHA-256 VERIFICADO (validation_targets_v3.6.yaml, created_utc=2026-12-18T03:33:04Z, n_files=22, yaml_sha256=6fb5bfdee6ce6c31...): config.yaml, data/blind_set_v3.5_seed2032.json, data/calibration_extended_v3.6_seed142.json, data/calibration_variants_v3.6/calibration_variants_summary_v3.6.json, data/excluded_prior_targets_v2_to_v35.json, data/exofop_toi_snapshot.csv, data/expected_regression_sha256.json, data/validation_suite_v3.2_report.json, requirements.txt, src/anomaly_detector.py, src/catalog_auditor.py, src/catalog_client.py, src/config_loader.py, src/fetch_regression_data.py, src/multisector_loader.py, src/run_validation_suite_v34.py, src/run_validation_suite_v35.py, src/run_validation_suite_v36.py, src/tpf_vetting.py, src/transit_hunter.py, src/triceratops_vetter.py, tests/test_pipeline.py

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "astro_hunt: Reproducible TESS Exoplanet Candidate Vetting Pipeline"
+message: "If you use this software or its preregistered blind-validation dataset, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-17"
+repository-code: "https://github.com/effywhitedva-ops/astro-hunt"
+license: MIT
+authors:
+  - family-names: Viridis
+    given-names: Effy
+    orcid: "https://orcid.org/0009-0004-5620-5352"
+    affiliation: "Independent Researcher, El Salvador"
+keywords:
+  - exoplanets
+  - TESS
+  - transit vetting
+  - astrophysics
+  - reproducible research
+  - TRICERATOPS
+abstract: >-
+  astro_hunt is a reproducible, open-source Python pipeline for automated triage
+  of NASA TESS exoplanet candidates (TOIs) using public SPOC 2-minute light curves,
+  Target Pixel File (TPF) centroid and Gaia DR3 dilution vetting, 1D eclipsing-binary
+  diagnostics, and multi-seed TRICERATOPS statistical validation. Release v1.0.0
+  packages the frozen, preregistered v3.6 pipeline, which met 3 of 4 preregistered
+  goals on an independent 30-target blind validation set (seed=2033) while openly
+  documenting the physical photometric limit of single-lined spectroscopic binaries.

@@ -1,0 +1,557 @@
+{
+  "seed": 2032,
+  "created_utc": "2026-12-17T23:57:15Z",
+  "criteria": "15 CP/KP + 15 FP, P in [0.25, 20.0] d, depth >= 300 ppm, >= 2 sectores SPOC 2-min, 0 solapamiento por TIC (620), TOI (221) y estrella (201) con v2-v3.4",
+  "overlap_with_prior_tic": 0,
+  "overlap_with_prior_toi": 0,
+  "overlap_with_prior_star": 0,
+  "prior_tics_excluded": 620,
+  "prior_tois_excluded": 221,
+  "prior_stars_excluded": 201,
+  "excluded_list_file": "excluded_prior_targets_v2_to_v34.json",
+  "cp_kp": [
+    {
+      "toi": "TOI-3894.01",
+      "toi_star": "3894",
+      "tic_id": "165464482",
+      "tfopwg_disp": "CP",
+      "p_ref_days": 4.334538,
+      "depth_ref_ppm": 10000.0,
+      "sector": 76,
+      "available_spoc_sectors": [
+        49,
+        76
+      ],
+      "n_available_sectors": 2
+    },
+    {
+      "toi": "TOI-7856.01",
+      "toi_star": "7856",
+      "tic_id": "417679385",
+      "tfopwg_disp": "KP",
+      "p_ref_days": 0.653525,
+      "depth_ref_ppm": 5602.3,
+      "sector": 83,
+      "available_spoc_sectors": [
+        74,
+        76,
+        80,
+        81,
+        82,
+        83
+      ],
+      "n_available_sectors": 6
+    },
+    {
+      "toi": "TOI-3218.01",
+      "toi_star": "3218",
+      "tic_id": "305739565",
+      "tfopwg_disp": "CP",
+      "p_ref_days": 3.370431,
+      "depth_ref_ppm": 5610.0,
+      "sector": 102,
+      "available_spoc_sectors": [
+        64,
+        102
+      ],
+      "n_available_sectors": 2
+    },
+    {
+      "toi": "TOI-2154.01",
+      "toi_star": "2154",
+      "tic_id": "428787891",
+      "tfopwg_disp": "CP",
+      "p_ref_days": 3.824082,
+      "depth_ref_ppm": 10103.8,
+      "sector": 86,
+      "available_spoc_sectors": [
+        40,
+        52,
+        53,
+        59,
+        60,
+        79,
+        86
+      ],
+      "n_available_sectors": 7
+    },
+    {
+      "toi": "TOI-2449.01",
+      "toi_star": "2449",
+      "tic_id": "170729775",
+      "tfopwg_disp": "CP",
+      "p_ref_days": 16.654243,
+      "depth_ref_ppm": 10168.0,
+      "sector": 108,
+      "available_spoc_sectors": [
+        4,
+        5,
+        98,
+        106,
+        107,
+        108
+      ],
+      "n_available_sectors": 6
+    },
+    {
+      "toi": "TOI-1827.01",
+      "toi_star": "1827",
+      "tic_id": "390651552",
+      "tfopwg_disp": "CP",
+      "p_ref_days": 1.467119,
+      "depth_ref_ppm": 1550.6,
+      "sector": 50,
+      "available_spoc_sectors": [
+        23,
+        50
+      ],
+      "n_available_sectors": 2
+    },
+    {
+      "toi": "TOI-1915.01",
+      "toi_star": "1915",
+      "tic_id": "98283926",
+      "tfopwg_disp": "KP",
+      "p_ref_days": 2.292035,
+      "depth_ref_ppm": 10585.3,
+      "sector": 109,
+      "available_spoc_sectors": [
+        33,
+        34,
+        61,
+        87,
+        88,
+        108,
+        109
+      ],
+      "n_available_sectors": 7
+    },
+    {
+      "toi": "TOI-492.01",
+      "toi_star": "492",
+      "tic_id": "17746821",
+      "tfopwg_disp": "KP",
+      "p_ref_days": 3.122017,
+      "depth_ref_ppm": 6304.9,
+      "sector": 88,
+      "available_spoc_sectors": [
+        7,
+        34,
+        44,
+        45,
+        46,
+        71,
+        72,
+        88
+      ],
+      "n_available_sectors": 8
+    },
+    {
+      "toi": "TOI-192.01",
+      "toi_star": "192",
+      "tic_id": "183537452",
+      "tfopwg_disp": "KP",
+      "p_ref_days": 3.922711,
+      "depth_ref_ppm": 11362.4,
+      "sector": 105,
+      "available_spoc_sectors": [
+        2,
+        29,
+        69,
+        96,
+        103,
+        105
+      ],
+      "n_available_sectors": 6
+    },
+    {
+      "toi": "TOI-5704.01",
+      "toi_star": "5704",
+      "tic_id": "148673433",
+      "tfopwg_disp": "CP",
+      "p_ref_days": 3.771107,
+      "depth_ref_ppm": 1647.7,
+      "sector": 75,
+      "available_spoc_sectors": [
+        22,
+        48,
+        75
+      ],
+      "n_available_sectors": 3
+    },
+    {
+      "toi": "TOI-2818.01",
+      "toi_star": "2818",
+      "tic_id": "151483286",
+      "tfopwg_disp": "CP",
+      "p_ref_days": 4.039719,
+      "depth_ref_ppm": 15110.0,
+      "sector": 109,
+      "available_spoc_sectors": [
+        61,
+        88,
+        109
+      ],
+      "n_available_sectors": 3
+    },
+    {
+      "toi": "TOI-1925.01",
+      "toi_star": "1925",
+      "tic_id": "118956453",
+      "tfopwg_disp": "KP",
+      "p_ref_days": 2.344775,
+      "depth_ref_ppm": 15340.0,
+      "sector": 109,
+      "available_spoc_sectors": [
+        35,
+        61,
+        62,
+        89,
+        99,
+        109
+      ],
+      "n_available_sectors": 6
+    },
+    {
+      "toi": "TOI-5969.01",
+      "toi_star": "5969",
+      "tic_id": "91051152",
+      "tfopwg_disp": "KP",
+      "p_ref_days": 7.91926,
+      "depth_ref_ppm": 21472.3,
+      "sector": 83,
+      "available_spoc_sectors": [
+        56,
+        83
+      ],
+      "n_available_sectors": 2
+    },
+    {
+      "toi": "TOI-766.01",
+      "toi_star": "766",
+      "tic_id": "219698950",
+      "tfopwg_disp": "KP",
+      "p_ref_days": 3.446453,
+      "depth_ref_ppm": 16320.8,
+      "sector": 101,
+      "available_spoc_sectors": [
+        10,
+        36,
+        63,
+        90,
+        100,
+        101
+      ],
+      "n_available_sectors": 6
+    },
+    {
+      "toi": "TOI-229.01",
+      "toi_star": "229",
+      "tic_id": "120610833",
+      "tfopwg_disp": "KP",
+      "p_ref_days": 3.126075,
+      "depth_ref_ppm": 11158.3,
+      "sector": 107,
+      "available_spoc_sectors": [
+        2,
+        29,
+        69,
+        96,
+        106,
+        107
+      ],
+      "n_available_sectors": 6
+    }
+  ],
+  "fp_eb": [
+    {
+      "toi": "TOI-1167.01",
+      "toi_star": "1167",
+      "tic_id": "232967666",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 15.196,
+      "depth_ref_ppm": 1970.0,
+      "sector": 48,
+      "available_spoc_sectors": [
+        21,
+        40,
+        41,
+        47,
+        48
+      ],
+      "n_available_sectors": 5
+    },
+    {
+      "toi": "TOI-2106.01",
+      "toi_star": "2106",
+      "tic_id": "393911494",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 0.633259,
+      "depth_ref_ppm": 1191.5,
+      "sector": 77,
+      "available_spoc_sectors": [
+        22,
+        23,
+        49,
+        50,
+        76,
+        77
+      ],
+      "n_available_sectors": 6
+    },
+    {
+      "toi": "TOI-999.01",
+      "toi_star": "999",
+      "tic_id": "341186896",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 1.507896,
+      "depth_ref_ppm": 1839.0,
+      "sector": 37,
+      "available_spoc_sectors": [
+        27,
+        34,
+        35,
+        36,
+        37
+      ],
+      "n_available_sectors": 5
+    },
+    {
+      "toi": "TOI-1323.01",
+      "toi_star": "1323",
+      "tic_id": "256886630",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 2.03905,
+      "depth_ref_ppm": 430.0,
+      "sector": 16,
+      "available_spoc_sectors": [
+        15,
+        16
+      ],
+      "n_available_sectors": 2
+    },
+    {
+      "toi": "TOI-1321.01",
+      "toi_star": "1321",
+      "tic_id": "195199644",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 1.19888,
+      "depth_ref_ppm": 1169.0,
+      "sector": 82,
+      "available_spoc_sectors": [
+        55,
+        75,
+        76,
+        82
+      ],
+      "n_available_sectors": 4
+    },
+    {
+      "toi": "TOI-617.01",
+      "toi_star": "617",
+      "tic_id": "141227133",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 2.42232,
+      "depth_ref_ppm": 5696.5,
+      "sector": 36,
+      "available_spoc_sectors": [
+        35,
+        36
+      ],
+      "n_available_sectors": 2
+    },
+    {
+      "toi": "TOI-221.01",
+      "toi_star": "221",
+      "tic_id": "316937670",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 0.62425,
+      "depth_ref_ppm": 954.1,
+      "sector": 28,
+      "available_spoc_sectors": [
+        1,
+        2,
+        28
+      ],
+      "n_available_sectors": 3
+    },
+    {
+      "toi": "TOI-1424.01",
+      "toi_star": "1424",
+      "tic_id": "418959198",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 4.896277,
+      "depth_ref_ppm": 1119.4,
+      "sector": 83,
+      "available_spoc_sectors": [
+        16,
+        56,
+        83
+      ],
+      "n_available_sectors": 3
+    },
+    {
+      "toi": "TOI-417.01",
+      "toi_star": "417",
+      "tic_id": "339733013",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 5.621546,
+      "depth_ref_ppm": 981.9,
+      "sector": 13,
+      "available_spoc_sectors": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "n_available_sectors": 9
+    },
+    {
+      "toi": "TOI-1354.01",
+      "toi_star": "1354",
+      "tic_id": "365683032",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 1.428798,
+      "depth_ref_ppm": 1768.0,
+      "sector": 83,
+      "available_spoc_sectors": [
+        56,
+        75,
+        76,
+        82,
+        83
+      ],
+      "n_available_sectors": 5
+    },
+    {
+      "toi": "TOI-1492.01",
+      "toi_star": "1492",
+      "tic_id": "354594208",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 0.86673,
+      "depth_ref_ppm": 662.9,
+      "sector": 57,
+      "available_spoc_sectors": [
+        17,
+        57
+      ],
+      "n_available_sectors": 2
+    },
+    {
+      "toi": "TOI-1815.01",
+      "toi_star": "1815",
+      "tic_id": "233720539",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 2.555332,
+      "depth_ref_ppm": 6550.0,
+      "sector": 86,
+      "available_spoc_sectors": [
+        40,
+        47,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        83,
+        84,
+        85,
+        86
+      ],
+      "n_available_sectors": 27
+    },
+    {
+      "toi": "TOI-4116.01",
+      "toi_star": "4116",
+      "tic_id": "198616607",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 3.631136,
+      "depth_ref_ppm": 7610.8,
+      "sector": 81,
+      "available_spoc_sectors": [
+        52,
+        53,
+        54,
+        74,
+        79,
+        80,
+        81
+      ],
+      "n_available_sectors": 7
+    },
+    {
+      "toi": "TOI-156.01",
+      "toi_star": "156",
+      "tic_id": "220518305",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 14.152038,
+      "depth_ref_ppm": 3180.5,
+      "sector": 30,
+      "available_spoc_sectors": [
+        28,
+        29,
+        30
+      ],
+      "n_available_sectors": 3
+    },
+    {
+      "toi": "TOI-4135.01",
+      "toi_star": "4135",
+      "tic_id": "288471040",
+      "tfopwg_disp": "FP",
+      "p_ref_days": 2.513976,
+      "depth_ref_ppm": 560.0,
+      "sector": 86,
+      "available_spoc_sectors": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        60,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        84,
+        85,
+        86
+      ],
+      "n_available_sectors": 26
+    }
+  ]
+}

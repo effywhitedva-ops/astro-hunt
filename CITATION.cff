@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "astro_hunt: Reproducible TESS Exoplanet Candidate Vetting Pipeline"
 message: "If you use this software or its preregistered blind-validation dataset, please cite it using the metadata below."
 type: software
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-17"
 repository-code: "https://github.com/effywhitedva-ops/astro-hunt"
 license: MIT

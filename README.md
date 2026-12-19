@@ -173,3 +173,7 @@ All numerical results in `validation_v3.6/` were produced by executing determini
 ## References
 
 * Giacalone, S., Dressing, C. D., Jensen, E. L. N., et al. (2021), *Vetting of 384 TESS Objects of Interest with TRICERATOPS and Statistical Validation of 12 Planet Candidates*, AJ, 161, 24.
+
+## Author's Ethical Note
+
+This project is released under the MIT License to support open science and independent scrutiny. As a personal ethical stance, the author objects to the use of this code or documentation by Anthropic / Claude, opposing corporate gatekeeping over what knowledge is acceptable or what people may build.
